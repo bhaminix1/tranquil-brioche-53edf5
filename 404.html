@@ -55,6 +55,23 @@
     <rect x="8" y="6" width="1" height="7" fill="#3d3d3a"/>
     <rect x="10" y="6" width="1" height="7" fill="#3d3d3a"/>
   </symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16">
+    <rect x="7" y="2" width="2" height="2" fill="#e0a64b"/>
+    <rect x="6" y="4" width="4" height="2" fill="#e0a64b"/>
+    <rect x="5" y="6" width="6" height="2" fill="#e0a64b"/>
+    <rect x="4" y="8" width="8" height="2" fill="#e0a64b"/>
+    <rect x="3" y="10" width="10" height="2" fill="#e0a64b"/>
+    <rect x="2" y="12" width="12" height="2" fill="#e0a64b"/>
+    <rect x="7" y="6" width="2" height="4" fill="#17191b"/>
+    <rect x="7" y="11" width="2" height="2" fill="#17191b"/>
+  </symbol>
+  <symbol id="i-err" viewBox="0 0 16 16">
+    <rect x="2" y="2" width="12" height="12" fill="#a64c45"/>
+    <rect x="2" y="2" width="12" height="1" fill="#d0706a"/>
+    <rect x="5" y="5" width="2" height="2" fill="#e8dcc5"/><rect x="9" y="5" width="2" height="2" fill="#e8dcc5"/>
+    <rect x="7" y="7" width="2" height="2" fill="#e8dcc5"/>
+    <rect x="5" y="9" width="2" height="2" fill="#e8dcc5"/><rect x="9" y="9" width="2" height="2" fill="#e8dcc5"/>
+  </symbol>
   <!-- corrupted sigil: sharp, uneven, deliberately unfinished -->
   <symbol id="sigil" viewBox="0 0 32 32">
     <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
@@ -255,12 +272,20 @@ This call is dated three days later.</span></pre>
           </div>
         </div>
       </section>
+      <!-- System warnings: built by script.js after the boot. Non-modal, dismissible, always under the windows you open. -->
+      <div class="alerts" id="alerts" role="region" aria-label="System warnings"></div>
+      <div class="alerts-bar" id="alerts-bar" hidden>
+        <span id="alerts-count">0 warnings</span>
+        <button type="button" class="abtn" id="alerts-clear">CLEAR ALL</button>
+      </div>
+      <p class="sr-only" id="alerts-status" role="status"></p>
     </main>
 
     <nav class="taskbar" aria-label="Taskbar">
       <a class="start" href="/" aria-label="Home directory"><svg aria-hidden="true"><use href="#i-home"/></svg><span>HOME</span></a>
       <div class="tasks" id="tasks"></div>
       <div class="tray">
+        <button type="button" class="task lens-toggle" id="lens-toggle" aria-pressed="true" aria-label="Scanning lens">LENS</button>
         <span class="status"><span class="status-label">ARCHIVE DAMAGED</span></span>
         <span class="clock" aria-label="System clock: 3:17 AM. This is wrong."><span class="clock-label">CLOCK </span>03:17 AM</span>
       </div>
@@ -287,6 +312,10 @@ This call is dated three days later.</span></pre>
         <span>or press any key</span>
       </div>
     </div>
+
+    <!-- scanning lens: inverts what is under it, never takes clicks -->
+    <div class="lens-glass" id="lens-glass" aria-hidden="true"></div>
+    <div class="lens-ring" id="lens-ring" aria-hidden="true"><span class="lens-read" id="lens-read"></span></div>
 
     <div class="crt" aria-hidden="true"></div>
 

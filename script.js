@@ -52,31 +52,102 @@
     return keys[keys.length - 1][1];
   };
 
-  /* ---------- 2. map spotlight: bright map detail around the cursor ---------- */
+  /* ---------- 2. map spotlight + scanning lens (both follow the pointer) ---------- */
   (function spotlight() {
     let tapTimer;
     const set = (x, y) => {
       screen.style.setProperty('--mx', x + 'px');
       screen.style.setProperty('--my', y + 'px');
     };
-    screen.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return;
+
+    // lens: purely visual, pointer-events none in CSS, so it can never block a click or a key
+    const glass = $('#lens-glass');
+    const ring = $('#lens-ring');
+    const read = $('#lens-read');
+    const toggle = $('#lens-toggle');
+    const bootEl = $('#boot');
+    const IGNORE = '.win, .icon, a, button, .taskbar, .boot, .fx, .alert, .alerts-bar';
+    let lensOn = true, lensD = 0, box = { width: 1, height: 1 };
+    let lx = 0, ly = 0, lensFrame = 0, touching = false, lensTimer = 0;
+
+    const measure = () => {
+      if (!glass) return;
+      lensD = glass.offsetWidth;
       const r = screen.getBoundingClientRect();
-      set(e.clientX - r.left, e.clientY - r.top);
+      box = { width: r.width || 1, height: r.height || 1 };
+    };
+    const paintLens = () => {
+      lensFrame = 0;
+      const t = `translate3d(${(lx - lensD / 2).toFixed(1)}px, ${(ly - lensD / 2).toFixed(1)}px, 0)`;
+      glass.style.transform = t;
+      ring.style.transform = t;
+      const col = 'ABCDEFGH'[Math.max(0, Math.min(7, Math.floor((lx / box.width) * 8)))];
+      const row = Math.max(1, Math.min(5, Math.floor((ly / box.height) * 5) + 1));
+      read.textContent = `${col}-${row}  ${String(Math.max(0, Math.round(lx))).padStart(4, '0')}:${String(Math.max(0, Math.round(ly))).padStart(4, '0')}`;
+    };
+    const lensTo = (x, y) => {
+      lx = x; ly = y;
+      if (!lensFrame) lensFrame = requestAnimationFrame(paintLens);
+    };
+    const lensShow = () => { if (lensOn && (!bootEl || bootEl.hidden)) screen.classList.add('lens-on'); };
+    const lensHide = () => screen.classList.remove('lens-on');
+    const local = (e) => {
+      const r = screen.getBoundingClientRect();
+      return [e.clientX - r.left, e.clientY - r.top];
+    };
+
+    if (glass && ring && read) {
+      measure();
+      window.addEventListener('resize', measure);
+      window.addEventListener('blur', lensHide);
+      // keyboard users get no lens: it returns on the next mouse movement
+      document.addEventListener('keydown', lensHide);
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          lensOn = !lensOn;
+          toggle.setAttribute('aria-pressed', String(lensOn));
+          if (!lensOn) lensHide();
+        });
+      }
+    }
+
+    screen.addEventListener('pointermove', (e) => {
+      const [x, y] = local(e);
+      if (e.pointerType === 'touch') {
+        if (!touching) return;
+        set(x, y);
+        lensTo(x, y - 64);                 // held above the finger so the finger does not hide it
+        return;
+      }
+      set(x, y);
+      if (glass) { lensTo(x, y); lensShow(); }
     });
     screen.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'touch') set(-999, -999);
+      if (e.pointerType === 'touch') return;
+      set(-999, -999);
+      lensHide();
     });
-    // touch: tap empty desktop to shine the light there for a few seconds
+
+    // touch: tap or drag on empty desktop. The light shows the map, the lens follows the finger.
     screen.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'touch') return;
-      if (e.target.closest('.win, .icon, a, button, .taskbar, .boot, .fx')) return;
-      const r = screen.getBoundingClientRect();
-      set(e.clientX - r.left, e.clientY - r.top);
+      if (e.target.closest(IGNORE)) return;
+      const [x, y] = local(e);
+      touching = true;
+      set(x, y);
       screen.classList.add('lit');
       clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => screen.classList.remove('lit'), 3500);
+      clearTimeout(lensTimer);
+      if (glass) { lensTo(x, y - 64); lensShow(); }
     });
+    const release = (e) => {
+      if (e.pointerType !== 'touch' || !touching) return;
+      touching = false;
+      tapTimer = setTimeout(() => screen.classList.remove('lit'), 3500);
+      lensTimer = setTimeout(lensHide, 2200);
+    };
+    screen.addEventListener('pointerup', release);
+    screen.addEventListener('pointercancel', release);
   })();
 
   // everything below belongs to the 404 desktop only
@@ -398,6 +469,7 @@
   async function startRecovery() {
     if (active) return;
     const tok = active = makeToken();
+    clearAlerts(true);                                 // the warnings never sit on top of the recovery
     setInert(true);
     $('#fx-bar').style.width = '0%';
     $('#fx-pct').textContent = '0%';
@@ -471,6 +543,113 @@
     recoverBtn.focus({ preventScroll: true });
   });
 
+  /* ---------- 6b. system warnings ----------
+     Nine old-OS error dialogs that arrive one after another once the boot ends.
+     They are decoration with an exit: non-modal, each one dismissible, CLEAR ALL
+     always visible, always painted under any window the visitor opens, and they
+     are cleared automatically when recovery starts. desk = [left %, top %, width px],
+     mob = [top %, left px, width px] (only the dialogs that have one are shown on phones). */
+  const alertsEl = $('#alerts');
+  const alertsBar = $('#alerts-bar');
+  const alertsStatus = $('#alerts-status');
+  const narrow = window.matchMedia('(max-width: 720px)');
+  let alertTimers = [];
+  let alertsLive = true;
+
+  const WARNINGS = [
+    { t: 'FILE NOT FOUND',          k: 'err',  m: shortPath + ' does not exist on this volume.',                              desk: [33, 8, 300],  mob: [5, 118, 212] },
+    { t: 'ARCHIVE DAMAGED',         k: 'warn', m: 'Sectors 0x194 to 0x1A8 cannot be read. Some files will be incomplete.',     desk: [52, 17, 272], mob: [19, 122, 208] },
+    { t: 'USER DIRECTORY MISSING',  k: 'err',  m: 'No profile found for the current user. Continuing as UNKNOWN.',             desk: [27, 30, 296], mob: null },
+    { t: 'RECOVERY FAILED',         k: 'err',  m: 'Automatic recovery stopped at 03:17. Manual recovery is in RECOVERY.',      desk: [60, 37, 254], mob: [33, 116, 214] },
+    { t: 'UNKNOWN DEVICE DETECTED', k: 'warn', m: 'RELAY 7 is answering on a line that is not in the device list.',            desk: [39, 47, 312], mob: null },
+    { t: 'DIRECTORY CORRUPTED',     k: 'err',  m: 'The index lists a room that is not on the survey.',                         desk: [66, 11, 262], mob: null },
+    { t: 'SESSION INTERRUPTED',     k: 'warn', m: 'The last session ended at 03:17. Nobody logged out.',                       desk: [47, 58, 284], mob: null },
+    { t: 'CLOCK ERROR',             k: 'warn', m: 'System time is stuck at 03:17 AM. It was not changed.',                     desk: [29, 55, 248], mob: null },
+    { t: 'SYSTEM ERROR 404',        k: 'err',  m: shortPath + ' was not found. Nothing is wrong with your connection. Go home, or clear these warnings and read what survived.', desk: [41, 24, 344], mob: [47, 112, 220], home: true },
+  ];
+
+  function updateAlertBar() {
+    const n = alertsEl.children.length;
+    alertsBar.hidden = n < 2;                          // one dialog has its own buttons
+    $('#alerts-count').textContent = n + ' warnings';
+  }
+  function removeAlert(el) {
+    const hadFocus = el.contains(document.activeElement);
+    el.remove();
+    updateAlertBar();
+    if (hadFocus) {
+      const next = alertsEl.lastElementChild;
+      (next ? $('button', next) : $('#icon-recovery')).focus({ preventScroll: true });
+    }
+  }
+  function makeAlert(w, i) {
+    const el = document.createElement('section');
+    const tid = 'alert-title-' + i;
+    el.className = 'alert alert--' + w.k;
+    el.setAttribute('role', 'group');
+    el.setAttribute('aria-labelledby', tid);
+    const [x, y, wd] = narrow.matches ? [w.mob[1] + 'px', w.mob[0] + '%', w.mob[2] + 'px'] : [w.desk[0] + '%', w.desk[1] + '%', w.desk[2] + 'px'];
+    el.style.setProperty('--x', x);
+    el.style.setProperty('--y', y);
+    el.style.setProperty('--w', wd);
+    el.innerHTML =
+      '<div class="alert__bar"><h2 class="alert__title"></h2><button type="button" class="win__btn" data-dismiss>X</button></div>' +
+      '<div class="alert__body"><svg class="alert__icon" aria-hidden="true"><use href="#' + (w.k === 'err' ? 'i-err' : 'i-warn') + '"/></svg><p></p></div>' +
+      '<div class="alert__foot"></div>';
+    const title = $('.alert__title', el);
+    title.id = tid;
+    title.textContent = w.t;
+    $('p', el).textContent = w.m;
+    $('[data-dismiss]', el).setAttribute('aria-label', 'Dismiss: ' + w.t);
+    const foot = $('.alert__foot', el);
+    if (w.home) {
+      const go = document.createElement('a');
+      go.className = 'abtn abtn--go';
+      go.href = '/';
+      go.textContent = 'GO HOME';
+      foot.append(go);
+    }
+    const ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'abtn';
+    ok.textContent = w.home ? 'CLEAR ALL' : 'OK';
+    foot.append(ok);
+    $('[data-dismiss]', el).addEventListener('click', () => removeAlert(el));
+    ok.addEventListener('click', () => (w.home ? clearAlerts() : removeAlert(el)));
+    return el;
+  }
+  function clearAlerts(silent) {
+    alertsLive = false;
+    alertTimers.forEach(clearTimeout);
+    alertTimers = [];
+    const hadFocus = alertsEl.contains(document.activeElement) || alertsBar.contains(document.activeElement);
+    alertsEl.textContent = '';
+    alertsBar.hidden = true;
+    if (!silent) {
+      alertsStatus.textContent = 'System warnings cleared.';
+      if (hadFocus) $('#icon-recovery').focus({ preventScroll: true });
+    }
+  }
+  function startAlerts() {
+    const list = WARNINGS.filter((w) => !narrow.matches || w.mob);
+    list.forEach((w, i) => {
+      const show = () => {
+        if (!alertsLive) return;
+        alertsEl.append(makeAlert(w, i));
+        updateAlertBar();
+        if (i === list.length - 1) alertsStatus.textContent = list.length + ' system warnings are open. Use Clear all, or Go home.';
+      };
+      if (reduce.matches) show();                      // reduced motion: no stagger, no animation
+      else alertTimers.push(setTimeout(show, 700 + i * 360 + (i % 3) * 70));
+    });
+  }
+  $('#alerts-clear').addEventListener('click', () => clearAlerts());
+  document.addEventListener('keydown', (e) => {        // Esc dismisses the top warning when focus is not inside a window
+    if (e.key !== 'Escape' || !alertsEl.lastElementChild) return;
+    if (e.target.closest && e.target.closest('.win, .fx, .boot')) return;
+    removeAlert(alertsEl.lastElementChild);
+  });
+
   /* ---------- 7. boot sequence ---------- */
   (async function boot() {
     const el = $('#boot');
@@ -516,5 +695,6 @@
     el.hidden = true;
     setInert(false);
     $('#icon-recovery').focus({ preventScroll: true });
+    startAlerts();
   })();
 })();

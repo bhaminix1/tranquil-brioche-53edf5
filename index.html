@@ -65,10 +65,15 @@
       <a class="start" href="/" aria-label="Home directory" aria-current="page"><svg aria-hidden="true"><use href="#i-home"/></svg><span>HOME</span></a>
       <div class="tasks"></div>
       <div class="tray">
+        <button type="button" class="task lens-toggle" id="lens-toggle" aria-pressed="true" aria-label="Scanning lens">LENS</button>
         <span class="status-label" style="color:var(--green)">ARCHIVE ONLINE</span>
         <span class="clock" aria-label="System clock: 3:17 AM. This is wrong."><span class="clock-label">CLOCK </span>03:17 AM</span>
       </div>
     </nav>
+    <!-- scanning lens: inverts what is under it, never takes clicks -->
+    <div class="lens-glass" id="lens-glass" aria-hidden="true"></div>
+    <div class="lens-ring" id="lens-ring" aria-hidden="true"><span class="lens-read" id="lens-read"></span></div>
+
     <div class="crt" aria-hidden="true"></div>
   </div>
 </div>
