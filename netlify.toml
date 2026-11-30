@@ -1,0 +1,25 @@
+# Netlify configuration for the 404 Hackathon entry.
+#
+# HOW THE REAL 404 WORKS
+# Netlify automatically serves a root-level /404.html, with HTTP status 404,
+# for any path that has no matching file. That is all this site needs, so there
+# is deliberately NO catch-all redirect here. A rule like
+#   /*  /index.html  200
+# would turn every missing page into a "200 OK" and fail the hackathon check.
+#
+# Do not add one. index.html and /assets/* are real files, so Netlify serves
+# them normally and they keep returning 200.
+
+[build]
+  publish = "."        # no build step: the repo root is the site
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

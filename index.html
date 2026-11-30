@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigation Archive</title>
+<meta name="description" content="Index of case files from the Hollin Ridge region. One of them has no directory.">
+<meta name="theme-color" content="#17191B">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/VT323-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+  <symbol id="i-home" viewBox="0 0 16 16">
+    <rect x="7" y="2" width="2" height="1" fill="#a64c45"/>
+    <rect x="6" y="3" width="4" height="1" fill="#a64c45"/>
+    <rect x="5" y="4" width="6" height="1" fill="#a64c45"/>
+    <rect x="4" y="5" width="8" height="1" fill="#a64c45"/>
+    <rect x="3" y="6" width="10" height="1" fill="#a64c45"/>
+    <rect x="4" y="7" width="8" height="7" fill="#e8dcc5"/>
+    <rect x="7" y="10" width="2" height="4" fill="#29231e"/>
+    <rect x="5" y="8" width="2" height="2" fill="#55b9c5"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#archive">Skip to archive</a>
+
+<div class="monitor">
+  <div class="screen" id="screen">
+    <main class="workspace">
+      <div class="map map--faint" aria-hidden="true"></div>
+      <div class="map map--bright" aria-hidden="true"></div>
+      <div class="glitch-line" aria-hidden="true"></div>
+
+      <section class="win win--index" role="region" aria-labelledby="t-index">
+        <div class="win__bar">
+          <h2 class="win__title" id="t-index">INDEX OF /</h2>
+        </div>
+        <div class="index" id="archive">
+          <h1>INVESTIGATION ARCHIVE</h1>
+          <p class="lede">Case files from the Hollin Ridge region. Most of the archive survived.</p>
+
+          <table class="cases">
+            <caption>3 cases on record</caption>
+            <thead>
+              <tr><th scope="col">CASE</th><th scope="col">STATUS</th><th scope="col">LAST TOUCHED</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0388 HARLOW, T.</td><td class="tag-closed">CLOSED</td><td>02 MAR</td></tr>
+              <tr><td>0402 (unsigned)</td><td class="tag-sealed">SEALED</td><td>11 JUN</td></tr>
+              <tr><td><a href="/case/0417-vask">0417 VASK, IONE</a></td><td class="tag-open">OPEN</td><td>17 OCT 03:17</td></tr>
+            </tbody>
+          </table>
+
+          <p class="aside">Case 0417 has no directory. Follow the link anyway.</p>
+        </div>
+      </section>
+
+      <p class="prompt" aria-hidden="true">C:\&gt; <span class="caret"></span></p>
+    </main>
+
+    <nav class="taskbar" aria-label="Taskbar">
+      <a class="start" href="/" aria-label="Home directory" aria-current="page"><svg aria-hidden="true"><use href="#i-home"/></svg><span>HOME</span></a>
+      <div class="tasks"></div>
+      <div class="tray">
+        <span class="status-label" style="color:var(--green)">ARCHIVE ONLINE</span>
+        <span class="clock" aria-label="System clock: 3:17 AM. This is wrong."><span class="clock-label">CLOCK </span>03:17 AM</span>
+      </div>
+    </nav>
+    <div class="crt" aria-hidden="true"></div>
+  </div>
+</div>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

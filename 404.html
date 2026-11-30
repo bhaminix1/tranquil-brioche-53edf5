@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 Directory not found | Recovery Room</title>
+<meta name="description" content="This directory does not exist. An abandoned research computer is still running. Read what survived, then find your way home.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17191B">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/VT323-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<noscript><style>.boot{display:none}</style></noscript>
+</head>
+<body>
+
+<!-- Pixel icon sprite. Absolute paths everywhere in this file so the page works at any missing URL depth. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+  <symbol id="i-folder" viewBox="0 0 16 16">
+    <rect x="1" y="3" width="7" height="2" fill="#4a3512"/>
+    <rect x="1" y="4" width="14" height="10" fill="#4a3512"/>
+    <rect x="2" y="4" width="5" height="1" fill="#e6b33d"/>
+    <rect x="2" y="5" width="12" height="8" fill="#e6b33d"/>
+    <rect x="2" y="6" width="12" height="1" fill="#f3d27a"/>
+    <rect x="2" y="12" width="12" height="1" fill="#b98a22"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16">
+    <rect x="3" y="1" width="10" height="14" fill="currentColor"/>
+    <rect x="10" y="1" width="3" height="3" style="fill:var(--doc-line,#17191b)" opacity=".35"/>
+    <rect x="5" y="6" width="6" height="1" style="fill:var(--doc-line,#17191b)"/>
+    <rect x="5" y="8" width="6" height="1" style="fill:var(--doc-line,#17191b)"/>
+    <rect x="5" y="10" width="4" height="1" style="fill:var(--doc-line,#17191b)"/>
+  </symbol>
+  <symbol id="i-map" viewBox="0 0 16 16">
+    <rect x="1" y="3" width="14" height="10" fill="currentColor"/>
+    <rect x="5" y="3" width="1" height="10" style="fill:var(--doc-line,#17191b)"/>
+    <rect x="10" y="3" width="1" height="10" style="fill:var(--doc-line,#17191b)"/>
+    <rect x="7" y="7" width="2" height="2" fill="#a64c45"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 16 16">
+    <rect x="7" y="2" width="2" height="1" fill="#a64c45"/>
+    <rect x="6" y="3" width="4" height="1" fill="#a64c45"/>
+    <rect x="5" y="4" width="6" height="1" fill="#a64c45"/>
+    <rect x="4" y="5" width="8" height="1" fill="#a64c45"/>
+    <rect x="3" y="6" width="10" height="1" fill="#a64c45"/>
+    <rect x="4" y="7" width="8" height="7" fill="#e8dcc5"/>
+    <rect x="7" y="10" width="2" height="4" fill="#29231e"/>
+    <rect x="5" y="8" width="2" height="2" fill="#55b9c5"/>
+  </symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16">
+    <rect x="6" y="2" width="4" height="1" fill="#9c917b"/>
+    <rect x="3" y="3" width="10" height="2" fill="#9c917b"/>
+    <rect x="4" y="5" width="8" height="9" fill="#6b6a65"/>
+    <rect x="6" y="6" width="1" height="7" fill="#3d3d3a"/>
+    <rect x="8" y="6" width="1" height="7" fill="#3d3d3a"/>
+    <rect x="10" y="6" width="1" height="7" fill="#3d3d3a"/>
+  </symbol>
+  <!-- corrupted sigil: sharp, uneven, deliberately unfinished -->
+  <symbol id="sigil" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+      <path d="M3 29 C10 24 12 14 9 3 C16 11 18 17 17 26 C22 20 26 15 29 6 C30 16 26 25 18 30"/>
+      <path d="M14 2 L14 9"/><path d="M24 20 L30 24" stroke-dasharray="2 2"/><path d="M2 13 L7 15"/>
+    </g>
+  </symbol>
+</svg>
+
+<a class="skip" href="#desktop">Skip to desktop</a>
+
+<div class="monitor">
+  <div class="screen" id="screen">
+
+    <main class="workspace" id="workspace">
+      <h1 class="sr-only">404. This directory was not found. You are on an abandoned computer. Open the RECOVERY folder to read what survived.</h1>
+
+      <div class="map map--faint" aria-hidden="true"></div>
+      <div class="map map--bright" aria-hidden="true"></div>
+      <div class="glitch-line" aria-hidden="true"></div>
+      <div class="glitch-line glitch-line--b" aria-hidden="true"></div>
+
+      <pre class="hexcol" aria-hidden="true">0x0194 03 17 03 17
+0x0198 4F 4B 00 ##
+0x019C 52 4C 59 37
+0x01A0 ## ## 17 ##
+0x01A4 03 17 62 00
+0x01A8 57 52 4F 4E
+0x01AC 47 20 44 4F
+0x01B0 4F 52 ## ##</pre>
+
+      <div class="icons" id="desktop" role="group" aria-label="Desktop">
+        <button type="button" class="icon icon--main" id="icon-recovery" data-open="win-explorer">
+          <svg aria-hidden="true"><use href="#i-folder"/></svg><span>RECOVERY</span>
+        </button>
+        <button type="button" class="icon icon--b" id="icon-readme" data-open="win-readme">
+          <svg aria-hidden="true"><use href="#i-doc"/></svg><span>README.TXT</span>
+        </button>
+        <a class="icon icon--c" href="/">
+          <svg aria-hidden="true"><use href="#i-home"/></svg><span>HOME.DIR</span>
+        </a>
+        <button type="button" class="icon icon--d" data-open="win-trash">
+          <svg aria-hidden="true"><use href="#i-trash"/></svg><span>TRASH</span>
+        </button>
+      </div>
+
+      <p class="hint" id="hint"></p>
+      <p class="prompt" aria-hidden="true">C:\<span id="prompt-path">MISSING</span>&gt; <span class="caret"></span></p>
+
+      <!-- README -->
+      <section class="win win--small" id="win-readme" role="region" aria-labelledby="t-readme" tabindex="-1" hidden>
+        <div class="win__bar">
+          <h2 class="win__title" id="t-readme">README.TXT</h2>
+          <button type="button" class="win__btn" data-min aria-label="Minimize README.TXT">_</button>
+          <button type="button" class="win__btn" data-close aria-label="Close README.TXT">X</button>
+        </div>
+        <div class="win__body">
+          <p>You asked for <span id="readme-path" style="color:var(--amber)">a page</span>. It doesn't exist.</p>
+          <p>What you reached instead is an old computer from the Hollin Ridge field station. It belongs to Ione Vask. She hasn't been seen since 14 October.</p>
+          <p>Open RECOVERY and read the files. You are the detective now.</p>
+          <p>To leave, use HOME in the bottom-left corner.</p>
+          <p><a class="btn" href="/">[ RETURN TO HOME DIRECTORY ]</a></p>
+        </div>
+      </section>
+
+      <!-- TRASH -->
+      <section class="win win--small" id="win-trash" role="region" aria-labelledby="t-trash" tabindex="-1" hidden>
+        <div class="win__bar">
+          <h2 class="win__title" id="t-trash">TRASH</h2>
+          <button type="button" class="win__btn" data-min aria-label="Minimize TRASH">_</button>
+          <button type="button" class="win__btn" data-close aria-label="Close TRASH">X</button>
+        </div>
+        <div class="win__body">
+          <p>0 items.</p>
+          <p>Nothing here was deleted. The directory you wanted was never saved.</p>
+        </div>
+      </section>
+
+      <!-- EXPLORER -->
+      <section class="win win--explorer" id="win-explorer" role="region" aria-labelledby="t-explorer" tabindex="-1" hidden>
+        <div class="win__bar">
+          <h2 class="win__title" id="t-explorer">FILE EXPLORER</h2>
+          <button type="button" class="win__btn" data-min aria-label="Minimize file explorer">_</button>
+          <button type="button" class="win__btn" data-close aria-label="Close file explorer">X</button>
+        </div>
+        <div class="explorer">
+          <div class="pathbar"><b>PATH</b> C:\RECOVERY\ <span>VOLUME: DAMAGED</span></div>
+
+          <div class="xp-body">
+            <ul class="filelist" id="filelist" aria-label="Files in RECOVERY">
+              <li><button type="button" class="file" data-file="notes"><svg aria-hidden="true"><use href="#i-doc"/></svg><span class="name">CASE_NOTES.TXT</span><span class="chip">OK</span></button></li>
+              <li><button type="button" class="file" data-file="map"><svg aria-hidden="true"><use href="#i-map"/></svg><span class="name">LOCATION.MAP</span><span class="chip">OK</span></button></li>
+              <li><button type="button" class="file" data-file="call"><svg aria-hidden="true"><use href="#i-doc"/></svg><span class="name">LAST_CALL.LOG</span><span class="chip">OK</span></button></li>
+              <li><button type="button" class="file file--bad" data-file="data"><svg aria-hidden="true"><use href="#i-doc"/></svg><span class="name">SUBJECT_017.DAT</span><span class="chip">BAD</span></button></li>
+            </ul>
+
+            <div class="preview" id="preview">
+
+              <article class="pane" id="pane-start">
+                <header class="pv-head"><h3>4 FILES</h3><p>3 readable, 1 damaged.</p></header>
+                <p>Start with CASE_NOTES.TXT. Read all three readable files, then try to recover SUBJECT_017.DAT.</p>
+              </article>
+
+              <article class="pane" id="pane-notes" hidden>
+                <header class="pv-head"><h3>CASE_NOTES.TXT</h3><p>1 KB / modified 14 OCT 03:17</p></header>
+<pre class="doc">CASE 0417
+VASK, IONE / 29 / ACOUSTIC ECOLOGIST
+
+Reported missing 14 OCT.
+Car at Trailhead B. Doors unlocked. Engine cold.
+
+Station empty. Every light on.
+Her terminal still logged in.
+Every file on it was last touched at 03:17.
+<span class="err">Different days. Same minute.</span>
+
+Last line in her field journal:
+"Relay 7 answers when you stop calling it."
+
+TO DO
+  check the call log
+  check the survey map
+  do not trust the clock</pre>
+              </article>
+
+              <article class="pane" id="pane-call" hidden>
+                <header class="pv-head"><h3>LAST_CALL.LOG</h3><p>1 KB / modified 17 OCT 03:17</p></header>
+<pre class="doc">HOLLIN RIDGE TERMINAL 01 / CALL LOG
+
+13 OCT 22:40  OUT  SISTER        02:11
+14 OCT 01:05  OUT  TRAILHEAD B   00:09
+14 OCT 03:17  IN   RELAY 7       00:00
+<span class="err">17 OCT 03:17  IN   RELAY 7       00:00</span>
+   <span class="err">clock field reads 03:17:62</span>
+   caller id: SELF
+   line origin: RLY-7 / SUB-LEVEL
+
+<span class="dim">Last sighting was 14 OCT.
+This call is dated three days later.</span></pre>
+              </article>
+
+              <article class="pane" id="pane-map" hidden>
+                <header class="pv-head"><h3>LOCATION.MAP</h3><p>SURVEY 04 / modified 14 OCT 03:17</p></header>
+                <div class="mapbox" id="mapbox">
+                  <img src="/assets/location-map.svg" width="640" height="400" alt="Pixel survey map. A trail runs from Trailhead B, where the car was left, east to the station. The station is marked in red.">
+                  <div class="mapbox__dark" aria-hidden="true"></div>
+                  <div class="pin pin--station" style="left:78.75%;top:60%"><span class="pin__label">STATION: LAST PING</span></div>
+                  <div class="pin" style="left:20%;top:76%"><span class="pin__label">TRAILHEAD B / CAR</span></div>
+                  <button type="button" class="stake" id="stake" aria-label="Hidden marker: survey stake 17. Activate to read it."></button>
+                </div>
+                <p class="maphelp" id="maphelp">Move the cursor over the map. On touch screens, tap it. The dark parts aren't empty.</p>
+                <p class="mapnote" id="map-hint" hidden>Still dark: the ground north of the station. Move the light there.</p>
+                <p class="mapnote" id="stake-note" role="status" hidden><b>STAKE 17.</b> Hand-marked: "Relay 7 is the cold room under the station. Key: RLY7-0317."</p>
+              </article>
+
+              <article class="pane" id="pane-data" hidden>
+                <header class="pv-head"><h3>SUBJECT_017.DAT</h3><p>17 KB / modified 17 OCT 03:17 / CHECKSUM FAIL</p></header>
+<pre class="doc dump" aria-label="Corrupted data. Only fragments of the name Ione Vask are readable.">0000  49 4F 4E 45 20 56 41 53   IONE VAS
+0008  4B 00 00 00 00 00 00 00   K.......
+0010  ## ## ## ## ## ## ## ##   ########
+0018  <i>03 17 62 00 03 17 62 00</i>   <i>........</i>
+0020  ## ## 52 4C 59 37 ## ##   ##RLY7##
+0028  ## ## ## ## ## ## ## ##   ########
+0030  57 52 4F 4E 47 20 ## ##   WRONG ##</pre>
+                <div class="recover">
+                  <svg class="sigil" aria-hidden="true"><use href="#sigil"/></svg>
+                  <p class="keyline" id="key-line">KEY: <b id="key-state">NOT FOUND</b></p>
+                  <p id="recover-info" role="status">READ THE 3 READABLE FILES FIRST (0/3).</p>
+                  <button type="button" class="btn" id="recover-btn" aria-disabled="true">[ ATTEMPT RECOVERY ]</button>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <div class="statusbar"><span>4 files</span><span>Evidence read: <output id="evidence-count">0/3</output></span></div>
+        </div>
+      </section>
+
+      <!-- RECOVERED FRAGMENT -->
+      <section class="win win--result" id="win-result" role="region" aria-labelledby="t-result" tabindex="-1" hidden>
+        <div class="win__bar">
+          <h2 class="win__title" id="t-result">SUBJECT_017.REC</h2>
+          <button type="button" class="win__btn" data-min aria-label="Minimize recovered file">_</button>
+          <button type="button" class="win__btn" data-close aria-label="Close recovered file">X</button>
+        </div>
+        <div class="result">
+          <svg class="sigil sigil--cyan" aria-hidden="true"><use href="#sigil"/></svg>
+          <p class="result__meta">Recovered with errors. Audio, 17 seconds. Stamped 17 OCT 03:17:62. Source: Relay 7.</p>
+          <div class="fragment" id="fragment" aria-live="polite"></div>
+          <div id="ending" hidden>
+            <p class="redact-note" id="redact-note" hidden>3 passages could not be recovered. A survey stake on LOCATION.MAP may hold the key.</p>
+            <p class="ending">ARCHIVE INCOMPLETE.<br>ORIGINAL DIRECTORY AVAILABLE.</p>
+            <div class="ending-actions">
+              <a class="btn" id="return-home" href="/">[ RETURN TO HOME DIRECTORY ]</a>
+              <button type="button" class="btn btn--ghost" id="back-files">[ BACK TO FILES ]</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="taskbar" aria-label="Taskbar">
+      <a class="start" href="/" aria-label="Home directory"><svg aria-hidden="true"><use href="#i-home"/></svg><span>HOME</span></a>
+      <div class="tasks" id="tasks"></div>
+      <div class="tray">
+        <span class="status"><span class="status-label">ARCHIVE DAMAGED</span></span>
+        <span class="clock" aria-label="System clock: 3:17 AM. This is wrong."><span class="clock-label">CLOCK </span>03:17 AM</span>
+      </div>
+    </nav>
+
+    <!-- Recovery sequence overlay -->
+    <div class="fx" id="fx" role="dialog" aria-modal="true" aria-labelledby="fx-title" hidden>
+      <canvas id="fx-canvas" aria-hidden="true"></canvas>
+      <div class="fx__box" id="fx-box">
+        <h2 id="fx-title">RECOVERING SUBJECT_017.DAT</h2>
+        <div class="bar" aria-hidden="true"><i id="fx-bar"></i></div>
+        <p class="fx__pct" aria-hidden="true"><span id="fx-pct">0%</span><span>SECTOR 0x017</span></p>
+        <p class="fx__log" id="fx-log" aria-hidden="true"></p>
+      </div>
+      <p class="sr-only" id="fx-status" role="status"></p>
+      <button type="button" class="btn btn--ghost fx__skip" id="fx-skip">SKIP ANIMATION</button>
+    </div>
+
+    <!-- Boot sequence -->
+    <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="Computer starting">
+      <pre id="boot-text" aria-live="off"></pre>
+      <div class="boot__foot">
+        <button type="button" class="btn" id="boot-skip">SKIP BOOT</button>
+        <span>or press any key</span>
+      </div>
+    </div>
+
+    <div class="crt" aria-hidden="true"></div>
+
+    <noscript>
+      <div class="noscript">
+        <h1>404. Directory not found.</h1>
+        <p>This page doesn't exist. The interactive recovery room needs JavaScript.</p>
+        <p><a href="/">Return to home directory</a></p>
+      </div>
+    </noscript>
+  </div>
+</div>
+
+<script src="/script.js" defer></script>
+</body>
+</html>
