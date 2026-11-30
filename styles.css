@@ -156,6 +156,7 @@ body {
    --------------------------------------------------------------------- */
 .workspace {
   position: relative;
+  isolation: isolate;          /* window z-indexes grow with every click: keep them inside the desktop, below the recovery overlay and lens */
   min-height: 0;
   overflow: hidden;
   background-color: #17191b;
@@ -568,4 +569,110 @@ body {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .glitch-line { display: none; }
   .stake.hinted { opacity: 0.45; }
+}
+
+/* =====================================================================
+   Scanning lens: a surveyor's loupe that inverts whatever is under it.
+   Two layers, because a blended element cannot also hold normal colours:
+     .lens-glass  white disc, mix-blend-mode: difference  => inverted circle,
+                  with black 1px cross lines that show the un-inverted screen
+     .lens-ring   amber ring, outer ticks and a sector readout
+   Both are pointer-events: none, so clicks and focus go straight through.
+   ===================================================================== */
+.screen { --lens-d: clamp(104px, 12vmax, 156px); }
+
+.lens-glass,
+.lens-ring {
+  position: absolute; left: 0; top: 0; z-index: 85;
+  width: var(--lens-d); height: var(--lens-d); border-radius: 50%;
+  pointer-events: none; visibility: hidden; will-change: transform;
+  transform: translate3d(-999px, -999px, 0);
+}
+.lens-glass { background: #fff; mix-blend-mode: difference; }
+.lens-glass::before,
+.lens-glass::after { content: ""; position: absolute; background: #000; }
+.lens-glass::before { left: 0; right: 0; top: calc(50% - 0.5px); height: 1px; }
+.lens-glass::after  { top: 0; bottom: 0; left: calc(50% - 0.5px); width: 1px; }
+
+.lens-ring { z-index: 86; border: 1px solid rgba(224, 166, 75, 0.85); box-shadow: 0 0 0 1px rgba(10, 10, 10, 0.5); }
+.lens-ring::before,
+.lens-ring::after { content: ""; position: absolute; }
+.lens-ring::before {          /* outer ticks, left and right, with a gap to the ring */
+  left: -20px; right: -20px; top: calc(50% - 0.5px); height: 1px;
+  background: linear-gradient(90deg, rgba(224, 166, 75, 0.85) 0 14px, transparent 14px calc(100% - 14px), rgba(224, 166, 75, 0.85) calc(100% - 14px));
+}
+.lens-ring::after {           /* outer ticks, top and bottom */
+  top: -20px; bottom: -20px; left: calc(50% - 0.5px); width: 1px;
+  background: linear-gradient(180deg, rgba(224, 166, 75, 0.85) 0 14px, transparent 14px calc(100% - 14px), rgba(224, 166, 75, 0.85) calc(100% - 14px));
+}
+.lens-read {
+  position: absolute; left: 100%; top: 100%; margin: 6px 0 0 -10px;
+  padding: 1px 5px; background: rgba(23, 25, 27, 0.88); color: var(--amber);
+  font: 16px/1 var(--f-body); white-space: nowrap; text-shadow: none;
+}
+.screen.lens-on .lens-glass,
+.screen.lens-on .lens-ring { visibility: visible; }
+
+.lens-toggle { min-width: 64px; text-align: center; }
+
+/* touch: the lens is a tap-and-drag tool on empty desktop, so no panning there */
+@media (hover: none) {
+  .workspace { touch-action: none; }
+  .lens-toggle { display: none; }
+}
+
+/* =====================================================================
+   System warnings: old-OS error dialogs, built by script.js.
+   The container never takes clicks; only the dialogs do. They sit under any
+   window the visitor opens, and CLEAR ALL is always on screen.
+   ===================================================================== */
+.alerts { position: absolute; inset: 0; z-index: 35; pointer-events: none; }
+.alert {
+  --x: 30%; --y: 10%; --w: 280px;
+  position: absolute; pointer-events: auto;
+  left: min(var(--x), calc(100% - var(--w) - 12px));
+  top: min(var(--y), calc(100% - 150px));
+  width: min(var(--w), calc(100% - 16px));
+  background: var(--charcoal); color: var(--paper);
+  border: 3px solid; border-color: var(--paper) var(--bevel-dark) var(--bevel-dark) var(--paper);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.65);
+  animation: alert-in 0.14s steps(2) both;
+}
+@keyframes alert-in { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.alert__bar {
+  display: flex; align-items: center; gap: 6px;
+  min-height: 28px; padding: 2px 3px 2px 8px;
+  font: 700 10px var(--f-ui); text-shadow: none; user-select: none;
+}
+.alert--err  .alert__bar { background: #8a3c36; color: var(--paper); }   /* muted red, darkened so the small title passes contrast */
+.alert--warn .alert__bar { background: #4a3a22; color: var(--amber); }
+.alert__title { flex: 1; margin: 0; font: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alert .win__btn { width: 22px; height: 22px; font-size: 10px; }
+.alert__body { display: flex; align-items: flex-start; gap: 12px; padding: 12px 12px 8px; }
+.alert__icon { flex: none; width: 32px; height: 32px; image-rendering: pixelated; }
+.alert__body p { margin: 0; font-size: 20px; line-height: 1.1; }
+.alert__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 4px 12px 12px; }
+
+.abtn {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px;
+  background: #342c24; color: var(--paper);
+  border: 2px solid; border-color: var(--paper) var(--bevel-dark) var(--bevel-dark) var(--paper);
+  font: 700 11px var(--f-ui); text-decoration: none; text-shadow: none; cursor: pointer;
+}
+.abtn:active { border-color: var(--bevel-dark) var(--paper) var(--paper) var(--bevel-dark); }
+.abtn--go { background: var(--amber); color: var(--charcoal); }
+
+.alerts-bar {
+  position: absolute; right: 14px; bottom: 12px; z-index: 500;
+  display: flex; align-items: center; gap: 10px; padding: 3px 3px 3px 12px;
+  background: #26211c; color: var(--red-text); font-size: 20px; white-space: nowrap;
+  border: 2px solid; border-color: var(--paper) var(--bevel-dark) var(--bevel-dark) var(--paper);
+}
+
+@media (max-width: 720px) {
+  .alert .win__btn { width: 36px; height: 36px; }
+  .alert__body p { font-size: 19px; }
+  .alert__icon { width: 28px; height: 28px; }
+  .abtn { min-height: 40px; }
+  .alerts-bar { right: 8px; bottom: 8px; }
 }
